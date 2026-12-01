@@ -52,6 +52,7 @@ export default async function HomePage() {
       <p className="mt-2">Battlefield 3/戰地風雲3 2011</p>
       <p className="mt-2">Battlefield 4/戰地風雲4 2013</p>
       <p className="mt-2">Battlefield 1/戰地風雲1 2016</p>
+      <p className="mt-2">Battlefield 5/戰地風雲5 2018</p>
       <p className="mt-2">Grand Theft Auto V/侠盗猎车手5 2013</p>
       <p className="mt-2">Tom Clancy's Rainbow Six Siege/彩虹六号: 围攻 2015</p>
       <p className="mt-2">The Witcher 3: Wild Hunt/巫师3: 狂猎 2015</p>
