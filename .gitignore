@@ -6,3 +6,4 @@ generated-fonts
 .cache
 .DS_Store
 *.pem
+.agents
