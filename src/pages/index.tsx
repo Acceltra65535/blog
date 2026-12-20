@@ -49,6 +49,7 @@ export default async function HomePage() {
       <p className="mt-2">Mobile Suit Gundam: Hathaway/机动战士高达 闪光的哈萨维 2021</p>
 
       <h3 className="mt-5 text-2xl font-bold text-[#103222]">Games</h3>
+      <p className="mt-2">Ace Combat 8: Wings of Theve/皇牌空戰8 希孚之翼 2026</p>
       <p className="mt-2">Battlefield 3/戰地風雲3 2011</p>
       <p className="mt-2">Battlefield 4/戰地風雲4 2013</p>
       <p className="mt-2">Battlefield 1/戰地風雲1 2016</p>
