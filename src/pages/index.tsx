@@ -75,6 +75,8 @@ export default async function HomePage() {
       <p className="mt-2">Call of Duty: Modern Warfare 3/使命召唤: 现代战争3 2011</p>
       <p className="mt-2">Call of Duty: Black Ops/决胜时刻: 黑色行动 2010</p>
       <p className="mt-2">Call of Duty: Advanced Warfare/决胜时刻: 先进战争 2014</p>
+      <p className="mt-2">Frostpunk/冰封龐克 2018</p>
+      <p className="mt-2">Frostpunk 2/冰汽時代2 2024</p>
       <p className="mt-2">Software Inc./软件公司 2015</p>
       <p className="mt-2">Tom Clancy's The Division/湯姆克蘭西: 全境封鎖 2016</p>
       <p className="mt-2">Tom Clancy's The Division 2/湯姆克蘭西: 全境封鎖2 2019</p>
