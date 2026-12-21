@@ -1,7 +1,4 @@
 @import 'tailwindcss';
-@source "./components/navTabs.tsx";
-@source "./generated";
-@source "./lib";
 @import 'prismjs/themes/prism.css';
 
 @font-face {

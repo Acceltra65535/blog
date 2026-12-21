@@ -7,3 +7,4 @@ generated-fonts
 .DS_Store
 *.pem
 .agents
+src/generated
