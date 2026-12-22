@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 import subsetFont from 'subset-font';
 
 const fonts = [
-    { name: 'IoskeleyMono-Regular.woff2', woff2: 'IoskeleyMono-Regular.woff2' },
-    { name: 'IoskeleyMono-Bold.woff2',    woff2: 'IoskeleyMono-Bold.woff2' },
-    { name: 'NotoSansSC.woff2',           woff2: 'NotoSansSC.woff2' }
+    'IoskeleyMono-Regular.woff2',
+    'IoskeleyMono-Bold.woff2',
+    'NotoSansSC.woff2',
 ];
 
 async function getFiles(dir) {
@@ -23,7 +23,7 @@ async function main() {
     await mkdir(outDir, { recursive: true });
 
     // Collect all unique characters used in the project
-    const dirsToScan = ['../src', '../private', '../public'].map(p => fileURLToPath(new URL(p, import.meta.url)));
+    const dirsToScan = ['../src', '../private'].map(p => fileURLToPath(new URL(p, import.meta.url)));
     let files = [];
     for (const dir of dirsToScan) {
         try {
@@ -42,19 +42,18 @@ async function main() {
     }
     
     // Include all basic ASCII characters to ensure English/code renders correctly
-    text += 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:\'",.<>/?`~ \\n\\t';
+    text += 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:\'",.<>/?`~ \n\t';
     
     const uniqueChars = Array.from(new Set(text)).join('');
 
     for (const font of fonts) {
-        const outFileName = font.woff2;
-        console.log(`Subsetting ${font.name} → ${outFileName}`);
+        console.log(`Subsetting ${font} → ${font}`);
 
         let srcPath;
         try {
-            srcPath = fileURLToPath(new URL('../fonts/' + font.name, import.meta.url));
+            srcPath = fileURLToPath(new URL('../fonts/' + font, import.meta.url));
         } catch (e) {
-            console.error(`  Could not resolve ${font.name}: ${e.message}`);
+            console.error(`  Could not resolve ${font}: ${e.message}`);
             continue;
         }
 
@@ -63,11 +62,11 @@ async function main() {
             const subsetBuffer = await subsetFont(fontBuffer, uniqueChars, { targetFormat: 'woff2' });
             
             await writeFile(
-                new URL('../generated-fonts/' + outFileName, import.meta.url),
+                new URL('../generated-fonts/' + font, import.meta.url),
                 subsetBuffer
             );
         } catch (e) {
-            console.error(`  ⚠ ${font.name}: ${e.message}`);
+            console.error(`  ⚠ ${font}: ${e.message}`);
         }
     }
 

@@ -27,6 +27,8 @@ const CJK_CHAR = /[\u4e00-\u9fa5\u3000-\u303f\uff00-\uffef]/;
 const TOKEN_PATTERN =
   /(^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?(?:\r?\n[ \t]*\2[ \t]*(?=\r?\n|$)|$))|((`+)(?:(?!\4)[^\r\n])+\4)|(([ \t]*)(\*\*(?:`+[^`\r\n]+`+|(?!\*\*)[^\r\n])+?\*\*)([ \t]*))/gm;
 
+const postFilePath = (slug: string): string => path.resolve(POSTS_DIR, `${slug}.md`);
+
 const isErrnoException = (err: unknown): err is NodeJS.ErrnoException =>
   typeof err === 'object' &&
   err !== null &&
@@ -45,7 +47,7 @@ export const isPostSlug = (input: string): input is PostSlug => {
     return false;
   }
 
-  const resolved = path.resolve(POSTS_DIR, `${input}.md`);
+  const resolved = postFilePath(input);
   const rel = path.relative(POSTS_DIR, resolved);
   return rel === `${input}.md` && !rel.startsWith('..') && !path.isAbsolute(rel);
 };
@@ -83,7 +85,7 @@ export const normalizeCjkEmphasis = (markdown: string): string =>
     },
   );
 
-export const parsePost = (raw: string): { meta: PostMeta; content: string } => {
+export const parseFrontmatter = (raw: string): { meta: PostMeta; body: string } => {
   const match = FRONTMATTER_PATTERN.exec(raw);
   const frontmatterBlock = match?.[1];
   const body = match?.[2] ?? raw;
@@ -91,7 +93,7 @@ export const parsePost = (raw: string): { meta: PostMeta; content: string } => {
   if (frontmatterBlock === undefined) {
     return {
       meta: { title: 'Untitled', summary: '', date: '1970-01-01' },
-      content: normalizeCjkEmphasis(body),
+      body,
     };
   }
 
@@ -114,6 +116,14 @@ export const parsePost = (raw: string): { meta: PostMeta; content: string } => {
       summary: fields.get('summary') || '',
       date: fields.get('date') || '1970-01-01',
     },
+    body,
+  };
+};
+
+export const parsePost = (raw: string): { meta: PostMeta; content: string } => {
+  const { meta, body } = parseFrontmatter(raw);
+  return {
+    meta,
     content: normalizeCjkEmphasis(body),
   };
 };
@@ -131,8 +141,8 @@ export const listPosts = async (): Promise<PostSummary[]> => {
   const slugs = await getStaticPostSlugs();
   const posts = await Promise.all(
     slugs.map(async (slug): Promise<PostSummary> => {
-      const raw = await readFile(path.resolve(POSTS_DIR, `${slug}.md`), 'utf8');
-      const { meta } = parsePost(raw);
+      const raw = await readFile(postFilePath(slug), 'utf8');
+      const { meta } = parseFrontmatter(raw);
       return {
         slug,
         title: meta.title,
@@ -151,7 +161,7 @@ export const getPostBySlug = async (slug: string): Promise<PostDetail | null> =>
 
   let raw: string;
   try {
-    raw = await readFile(path.resolve(POSTS_DIR, `${slug}.md`), 'utf8');
+    raw = await readFile(postFilePath(slug), 'utf8');
   } catch (err: unknown) {
     if (isErrnoException(err) && err.code === 'ENOENT') {
       return null;

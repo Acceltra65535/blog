@@ -25,7 +25,7 @@ export const NavTabs = () => {
             to={item.to}
             className={`mr-5 inline-block border-b-3 pb-1 transition-colors duration-[0.16s] ${
               isActive 
-                ? 'border-[#103222] text-[#103222]' 
+                ? 'border-accent text-accent' 
                 : 'border-transparent text-gray-600 hover:text-gray-900'
             }`}
           >

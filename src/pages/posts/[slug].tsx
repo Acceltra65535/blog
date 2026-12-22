@@ -17,20 +17,20 @@ type NotionSpanProps = ComponentPropsWithoutRef<'span'> &
 
 const markdownComponents: Components = {
   h1({ children }) {
-    return <h1 className="mb-5 mt-8 text-3xl font-bold tracking-tight text-[#103222]">{children}</h1>;
+    return <h1 className="mb-5 mt-8 text-3xl font-bold tracking-tight text-accent">{children}</h1>;
   },
   h2({ children }) {
-    return <h2 className="mb-4 mt-7 text-2xl font-bold tracking-tight text-[#103222]">{children}</h2>;
+    return <h2 className="mb-4 mt-7 text-2xl font-bold tracking-tight text-accent">{children}</h2>;
   },
   h3({ children }) {
-    return <h3 className="mb-3 mt-6 text-[1.35rem] font-bold tracking-tight text-[#103222]">{children}</h3>;
+    return <h3 className="mb-3 mt-6 text-[1.35rem] font-bold tracking-tight text-accent">{children}</h3>;
   },
   p({ children }) {
     return <p className="my-5 text-[1.08rem] leading-8 text-neutral-800">{children}</p>;
   },
   blockquote({ children }) {
     return (
-      <blockquote className="my-6 border-l-4 border-[#103222] bg-[#F0EEEB] px-5 py-3 text-[1.06rem] leading-8 text-neutral-600 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&>p]:my-2">
+      <blockquote className="my-6 border-l-4 border-accent bg-[#F0EEEB] px-5 py-3 text-[1.06rem] leading-8 text-neutral-600 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&>p]:my-2">
         {children}
       </blockquote>
     );
@@ -43,7 +43,7 @@ const markdownComponents: Components = {
     }
 
     return (
-      <a href={href} className="text-[#103222] underline underline-offset-4">
+      <a href={href} className="text-accent underline underline-offset-4">
         {children}
       </a>
     );

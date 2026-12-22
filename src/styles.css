@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import 'prismjs/themes/prism.css';
 
+@theme {
+    --color-accent: #103222;
+}
+
 @font-face {
     font-family: 'BlogEnglish';
     src: url('/generated-fonts/IoskeleyMono-Regular.woff2') format('woff2');
@@ -53,6 +57,6 @@ body {
     margin-bottom: 28px;
     border: none;
     height: 12px;
-    background-image: radial-gradient(circle, #1032225e 1px, transparent 1px);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 37%, transparent) 1px, transparent 1px);
     background-size: 3px 3px;
 }

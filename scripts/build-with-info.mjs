@@ -61,13 +61,13 @@ if ((fontResult.status ?? 1) !== 0) {
     process.exit(fontResult.status ?? 1);
 }
 
+const prepareOnly = process.argv.includes('--prepare-only');
+if (prepareOnly) {
+    process.exit(0);
+}
+
 const result = spawnSync('waku', ['build'], {
     stdio: 'inherit',
-    env: {
-        ...process.env,
-        VITE_BUILD_VERSION: version,
-        VITE_BUILD_COMMIT_ID: commitId,
-    },
 });
 
 process.exit(result.status ?? 1);
