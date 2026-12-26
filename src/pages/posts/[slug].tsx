@@ -39,7 +39,7 @@ const markdownComponents: Components = {
     const label = Array.isArray(children) ? children.map(String).join('').trim() : String(children ?? '').trim();
 
     if (href && !label) {
-      return <img src={href} alt="" className="my-5 max-w-full rounded-sm" />;
+      return <img src={href} alt="" loading="lazy" decoding="async" className="my-5 max-w-full rounded-sm" />;
     }
 
     return (
@@ -49,7 +49,7 @@ const markdownComponents: Components = {
     );
   },
   img({ src, alt }) {
-    return <img src={src} alt={alt ?? ''} className="my-5 max-w-full rounded-sm" />;
+    return <img src={src} alt={alt ?? ''} loading="lazy" decoding="async" className="my-5 max-w-full rounded-sm" />;
   },
   hr() {
     return <hr className="my-8 border-0 border-t-2 border-neutral-300" />;
@@ -161,6 +161,7 @@ export default async function PostDetailPage({ params: { slug } }: PageProps<'/p
   return (
     <div className="w-full max-w-none">
       <title>{`${meta.title} | Emondora's Blog`}</title>
+      <meta name="description" content={meta.summary || 'Documenting the Internet!'} />
 
       <h1 className="text-4xl font-bold tracking-tight">{meta.title}</h1>
       <p className="my-4 text-neutral-500">{meta.summary}</p>

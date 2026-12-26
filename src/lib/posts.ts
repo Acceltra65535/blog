@@ -24,6 +24,7 @@ export type PostDetail = {
 const POSTS_DIR = path.resolve(process.cwd(), 'private');
 const FRONTMATTER_PATTERN = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
 const CJK_CHAR = /[\u4e00-\u9fa5\u3000-\u303f\uff00-\uffef]/;
+const INVALID_SLUG_CHARS = /[%^|?#\\]|\p{Cc}/u;
 const TOKEN_PATTERN =
   /(^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?(?:\r?\n[ \t]*\2[ \t]*(?=\r?\n|$)|$))|((`+)(?:(?!\4)[^\r\n])+\4)|(([ \t]*)(\*\*(?:`+[^`\r\n]+`+|(?!\*\*)[^\r\n])+?\*\*)([ \t]*))/gm;
 
@@ -41,8 +42,7 @@ export const isPostSlug = (input: string): input is PostSlug => {
     input === '.' ||
     input === '..' ||
     input.includes('/') ||
-    input.includes('\\') ||
-    input.includes('\0')
+    INVALID_SLUG_CHARS.test(input)
   ) {
     return false;
   }

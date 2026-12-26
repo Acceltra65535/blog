@@ -1,11 +1,12 @@
 import { FaSteam } from 'react-icons/fa';
 import { ImGithub, ImTwitter } from 'react-icons/im';
+import { Link } from 'waku';
 import { NavTabs } from './navTabs';
 
 export const Header = () => (
   <header className="flex w-full flex-col items-start border-b-2 border-dashed border-gray-500 p-6 pb-0">
     <h2 className="flex items-baseline gap-1 text-3xl font-bold tracking-tight">
-      <a className="max-[465px]:text-[22px]" href="/">Alex Yuan</a>
+      <Link className="max-[465px]:text-[22px]" to="/">Alex Yuan</Link>
       <span className="max-[465px]:text-[22px]">/</span>
       <span className="max-[465px]:text-[16px] text-xl text-neutral-400">Emondora256</span>
       <span className="pl-2">
@@ -29,7 +30,7 @@ export const Header = () => (
       <img
         src="/images/dti.svg"
         alt="dti"
-        className="block h-18 w-135 object-contain object-bottom lg:h-18 lg:w-160"
+        className="block h-18 w-135 max-w-full object-contain object-bottom lg:h-18 lg:w-160"
       />
     </div>
   </header>

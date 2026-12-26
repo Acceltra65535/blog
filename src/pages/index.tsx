@@ -97,6 +97,7 @@ export default function HomePage() {
   return (
     <div>
       <title>Home | Emondora's Blog</title>
+      <meta name="description" content="Documenting the Internet!" />
       <h2 className="text-xl tracking-tight"><strong>Hi, I'm Alex Yuan!</strong> 这里是 Emondora 的博客</h2>
       <p className="my-4">A CS UG student, computer engineer, and researcher focusing on high-performance computing and accelerating science.</p>
       <p className="my-4">I specialize in building systems software, with a particular focus on cloud computing. I also enjoy developing full-stack apps with TypeScript and React, and I have a strong interest in computer networks.</p>
@@ -114,8 +115,8 @@ export default function HomePage() {
         </Fragment>
       ))}
 
-      <img src="https://ghchart.rshah.org/Acceltra65535" alt="GitHub Contributions" className="mt-10 max-w-full" />
-      <img src="/images/myimage.jpg" alt="My image" className="mt-4" />
+      <img src="https://ghchart.rshah.org/Acceltra65535" alt="GitHub Contributions" loading="lazy" decoding="async" className="mt-10 max-w-full" />
+      <img src="/images/myimage.jpg" alt="My image" loading="lazy" decoding="async" className="mt-4" />
     </div>
   );
 }

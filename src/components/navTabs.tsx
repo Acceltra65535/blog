@@ -12,12 +12,12 @@ const navItems = [
 
 export const NavTabs = () => {
   const router = useRouter();
-  const path = router?.path || '/';
+  const path = router.path || '/';
 
   return (
     <nav className="mt-5 text-lg">
       {navItems.map((item) => {
-        const isActive = path === item.to || (item.to !== '/' && path.startsWith(item.to));
+        const isActive = path === item.to || (item.to !== '/' && path.startsWith(`${item.to}/`));
         
         return (
           <Link
