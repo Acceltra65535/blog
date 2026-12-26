@@ -149,7 +149,7 @@ const markdownComponents: Components = {
   },
 };
 
-export default async function PostDetailPage({ slug }: PageProps<'/posts/[slug]'>) {
+export default async function PostDetailPage({ params: { slug } }: PageProps<'/posts/[slug]'>) {
   const post = await getPostBySlug(slug);
   if (!post) {
     requestNotFound();

@@ -21,7 +21,7 @@
     "rehype-prism-plus": "^2.0.2",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
-    "waku": "1.0.0-rc.5"
+    "waku": "1.0.0-rc.7"
   },
   "devDependencies": {
     "@emnapi/core": "^1.11.1",
