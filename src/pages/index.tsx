@@ -47,6 +47,7 @@ const SECTIONS: readonly HomeSection[] = [
       'Interstellar/星际穿越 2014',
       'Maze Runner/移动迷宫系列 2014–2018',
       'Mobile Suit Gundam: Hathaway/机动战士高达 闪光的哈萨维 2021',
+      'DARLING in the FRANXX/比翼之吻 2018',
     ],
   },
   {
