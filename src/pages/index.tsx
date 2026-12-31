@@ -41,6 +41,7 @@ const SECTIONS: readonly HomeSection[] = [
       'Blade Runner 2049/银翼杀手2049 2017',
       'Arrival/降临 2017',
       'Attack on Titan/進擊之巨人 2013–2023',
+      'Guilty Crown/罪惡王冠 2011',
       'Cowboy Bebop/星際牛仔 1998',
       'EVANGELION:3.0+1.01 THRICE UPON A TIME/新·福音戰士劇場版: 終 2021',
       'Violet Evergarden/紫羅蘭永恆花園 2018',
